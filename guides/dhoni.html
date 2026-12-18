@@ -337,16 +337,18 @@ body{font-family:'Poppins',sans-serif;background:var(--dark-bg);min-height:100vh
   </div>
 
   <!-- WHATSAPP ORDER BUTTON (public) -->
-  <div class="btn-row">
-    <a class="whatsapp-btn" id="whatsappBtn"
-       href="https://wa.me/918122826152?text=I_want_the_Vijay_Landscape_Label_for_Rs49"
-       target="_blank" rel="noopener">
-      💬 Order via WhatsApp &nbsp;<span class="price-badge">₹49</span>
-    </a>
+  <div class="btn-row" style="flex-direction:column;">
+    <button type="button" id="payNowBtn" onclick="stPayNow()" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:900;padding:16px 28px;border-radius:50px;text-decoration:none;box-shadow:0 6px 24px rgba(124,58,237,.4);margin-bottom:10px;">💳 Pay ₹99 &amp; download PDF</button>
+  </div>
+  <div id="paidBox" style="display:none;text-align:center;background:rgba(76,175,80,.10);border:2px solid #4CAF50;border-radius:16px;padding:18px;margin:10px 0;">
+    <div style="font-size:1rem;font-weight:800;color:#4CAF50;margin-bottom:10px;">✅ Payment received! Your label is ready.</div>
+    <div id="paidMissing" style="display:none;font-size:.8rem;margin-bottom:10px;">We couldn't find your details on this phone. Please fill them again above, then tap Download.</div>
+    <button class="pdf-btn" onclick="generatePDF()">⬇️ Download your PDF (6 labels)</button>
+    <div style="font-size:.72rem;margin-top:8px;opacity:.8;">Print on A4 sticker paper at any Xerox shop. You can download again any time from this page.</div>
   </div>
   <div class="order-note">
-    <strong>How to order:</strong> Fill your child's details above → Tap WhatsApp → We create &amp; send<br>
-    your print-ready label within 30 minutes! 🚀
+    <strong>How it works:</strong> Add your child's photo and details → Pay ₹99 → you come straight back here and download the PDF. 🚀<br>
+    <a class="whatsapp-btn-small" id="whatsappBtn" href="https://wa.me/918122826152" target="_blank" rel="noopener" style="color:#25D366;font-weight:700;">Need help? WhatsApp us</a>
   </div>
   <div class="trust-row">
     <div class="trust-item">⭐⭐⭐⭐⭐ <span>Premium Quality</span></div>
@@ -588,7 +590,7 @@ function updateLabel() {
   // Refresh sample preview
   drawSamplePreview();
   // Update WhatsApp link
-  const txt = `I want the Vijay Landscape Label for Rs49.\n\nName: ${v.name||'-'}\nClass: ${v.cls||'-'}\nSchool: ${v.school||'-'}\nSection: ${v.section||'-'}\nBlood Group: ${v.blood||'-'}\nContact: ${v.contact||'-'}`;
+  const txt = `I want the Dhoni Landscape Label for Rs99.\n\nName: ${v.name||'-'}\nClass: ${v.cls||'-'}\nSchool: ${v.school||'-'}\nSection: ${v.section||'-'}\nBlood Group: ${v.blood||'-'}\nContact: ${v.contact||'-'}`;
   document.getElementById('whatsappBtn').href = `https://wa.me/918122826152?text=${encodeURIComponent(txt)}`;
 }
 
@@ -811,6 +813,46 @@ async function drawLabelPDF(doc, x, y, w, h, name, cls, school, section, blood, 
     doc.text(lines[0], infoX + 4, ry);
   });
 }
+
+// ── PAY & AUTO DOWNLOAD (SuperProfile) ──
+var ST_PAY={url:'https://superprofile.bio/vp/schooltag-dhoni-label',token:'d-037408e9c04b',key:'st_order_dhoni'};
+var ST_FIELDS=['inputName','inputClass','inputSection','inputSchool','inputBlood','inputContact'];
+function stShrink(src,max,cb){if(!src){cb('');return;}var im=new Image();im.onload=function(){var sc=Math.min(1,max/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.9));};im.onerror=function(){cb('');};im.src=src;}
+function stSave(key,data,url){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){alert('Your phone storage is full, so your details may not be saved. You can type them again after paying.');}window.location.href=url;}
+function stPayNow(){
+  var name=document.getElementById('inputName').value.trim();
+  var ph=document.getElementById('childPhotoOnLabel');
+  var photo=(ph&&ph.style.display!=='none'&&ph.getAttribute('src'))?ph.src:'';
+  if(!name){alert("Please type your child's name first.");document.getElementById('inputName').focus();return;}
+  if(!photo){alert("Please add your child's photo first.");return;}
+  if(typeof stExtraCheck==='function'&&!stExtraCheck())return;
+  var data={f:{}};
+  ST_FIELDS.forEach(function(id){var el=document.getElementById(id);if(el)data.f[id]=el.value;});
+  stShrink(photo,1000,function(small){
+    data.photo=small;
+    if(typeof stExtraSave==='function'){stExtraSave(data,function(){stSave(ST_PAY.key,data,ST_PAY.url);});}
+    else stSave(ST_PAY.key,data,ST_PAY.url);
+  });
+}
+function stRestore(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('paid')!==ST_PAY.token)return;
+  var data=null;try{data=JSON.parse(localStorage.getItem(ST_PAY.key)||'null');}catch(e){}
+  if(data){
+    Object.keys(data.f||{}).forEach(function(id){var el=document.getElementById(id);if(el)el.value=data.f[id];});
+    if(data.photo){
+      var img=document.getElementById('childPhotoOnLabel');img.src=data.photo;img.style.display='block';
+      ['phIcon','phText'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display='none';});
+      var th=document.getElementById('photoThumb');if(th){th.src=data.photo;th.style.display='block';}
+    }
+    if(typeof stExtraRestore==='function')stExtraRestore(data);
+    updateLabel();
+  } else { document.getElementById('paidMissing').style.display='block'; }
+  document.getElementById('payNowBtn').style.display='none';
+  var box=document.getElementById('paidBox');box.style.display='block';
+  setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'center'});},400);
+}
+window.addEventListener('load',function(){setTimeout(stRestore,300);});
 </script>
 </body>
 </html>
