@@ -598,11 +598,11 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
 <div id="game-hub">
   <div class="hub-title">🎮 Choose Your Game</div>
   <div class="hub-grid">
-    <div class="hub-card" onclick="switchTab('quiz')">
-      <span class="hub-badge hot">HOT</span>
-      <span class="hub-card-icon">🧠</span>
-      <div class="hub-card-title">Quiz</div>
-      <div class="hub-card-sub">10 questions · Science & GK</div>
+    <div class="hub-card" onclick="switchTab('ttt')">
+      <span class="hub-badge hot">TOP</span>
+      <span class="hub-card-icon">🐶</span>
+      <div class="hub-card-title">Tic Tac Toe</div>
+      <div class="hub-card-sub">Dog vs Cat · 2P or vs AI</div>
     </div>
     <div class="hub-card" onclick="switchTab('memory')">
       <span class="hub-badge fun">FUN</span>
@@ -610,15 +610,38 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
       <div class="hub-card-title">Memory Match</div>
       <div class="hub-card-sub">Flip & pair school icons</div>
     </div>
+    <div class="hub-card" onclick="switchTab('quiz')">
+      <span class="hub-badge hot">HOT</span>
+      <span class="hub-card-icon">🧠</span>
+      <div class="hub-card-title">Quiz</div>
+      <div class="hub-card-sub">10 questions · Science & GK</div>
+    </div>
+    <div class="hub-card" onclick="switchTab('snakeladders')">
+      <span class="hub-badge hot">TOP</span>
+      <span class="hub-card-icon">🎲</span>
+      <div class="hub-card-title">Snake & Ladders</div>
+      <div class="hub-card-sub">Classic board game · 2 players</div>
+    </div>
+    <div class="hub-card" onclick="switchTab('ludo')">
+      <span class="hub-badge hot">TOP</span>
+      <span class="hub-card-icon">🎯</span>
+      <div class="hub-card-title">Ludo</div>
+      <div class="hub-card-sub">Race your tokens home</div>
+    </div>
+    <div class="hub-card" onclick="switchTab('nameart')">
+      <span class="hub-badge hot">TOP</span>
+      <span class="hub-card-icon">🎨</span>
+      <div class="hub-card-title">Name Art</div>
+      <div class="hub-card-sub">Create colourful name artwork</div>
+    </div>
+    <a href="index.html" class="hub-card" style="grid-column:1/-1;display:block;text-decoration:none;background:linear-gradient(135deg,#fff3e0,#fce4ec);border:2px solid #ffb74d;">
+      <div class="hub-card-title">🏷️ School name labels with your child's photo</div>
+      <div class="hub-card-sub">6 labels on A4 · cartoon, Vijay or Dhoni · from ₹69, instant PDF →</div>
+    </a>
     <div class="hub-card" onclick="switchTab('hangman')">
       <span class="hub-card-icon">🪓</span>
       <div class="hub-card-title">Hangman</div>
       <div class="hub-card-sub">Guess the word letter by letter</div>
-    </div>
-    <div class="hub-card" onclick="switchTab('ttt')">
-      <span class="hub-card-icon">🐶</span>
-      <div class="hub-card-title">Tic Tac Toe</div>
-      <div class="hub-card-sub">Dog vs Cat · 2P or vs AI</div>
     </div>
     <div class="hub-card" onclick="switchTab('colorsorter')">
       <span class="hub-badge fun">FUN</span>
@@ -652,11 +675,6 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
       <div class="hub-card-title">Ocean Fishing</div>
       <div class="hub-card-sub">Cast your line & catch fish</div>
     </div>
-    <div class="hub-card" onclick="switchTab('nameart')">
-      <span class="hub-card-icon">🎨</span>
-      <div class="hub-card-title">Name Art</div>
-      <div class="hub-card-sub">Create colourful name artwork</div>
-    </div>
     <div class="hub-card" onclick="switchTab('nailart')">
       <span class="hub-card-icon">💅</span>
       <div class="hub-card-title">Nail Art</div>
@@ -667,16 +685,6 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
       <span class="hub-card-icon">🖌️</span>
       <div class="hub-card-title">Warli Art</div>
       <div class="hub-card-sub">Traditional tribal art maker</div>
-    </div>
-    <div class="hub-card" onclick="switchTab('snakeladders')">
-      <span class="hub-card-icon">🎲</span>
-      <div class="hub-card-title">Snake & Ladders</div>
-      <div class="hub-card-sub">Classic board game · 2 players</div>
-    </div>
-    <div class="hub-card" onclick="switchTab('ludo')">
-      <span class="hub-card-icon">🎯</span>
-      <div class="hub-card-title">Ludo</div>
-      <div class="hub-card-sub">Race your tokens home</div>
     </div>
     <div class="hub-card" onclick="switchTab('mandala')">
       <span class="hub-card-icon">🌸</span>
@@ -709,10 +717,13 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
 <!-- Tabs (horizontal scroll) -->
 <div class="tabs" id="game-tabs" style="display:none;">
   <button class="tab-btn" onclick="showHub()">🏠 Hub</button>
-  <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 Quiz</button>
-  <button class="tab-btn" id="tab-memory" onclick="switchTab('memory')">🃏 Memory</button>
-  <button class="tab-btn" id="tab-hangman" onclick="switchTab('hangman')">🪓 Hangman</button>
   <button class="tab-btn" id="tab-ttt" onclick="switchTab('ttt')">🐶 Tic Tac</button>
+  <button class="tab-btn" id="tab-memory" onclick="switchTab('memory')">🃏 Memory</button>
+  <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 Quiz</button>
+  <button class="tab-btn" id="tab-snakeladders" onclick="switchTab('snakeladders')">🎲 Snake & Ladders</button>
+  <button class="tab-btn" id="tab-ludo" onclick="switchTab('ludo')">🎯 Ludo</button>
+  <button class="tab-btn" id="tab-nameart" onclick="switchTab('nameart')">🎨 Name Art</button>
+  <button class="tab-btn" id="tab-hangman" onclick="switchTab('hangman')">🪓 Hangman</button>
   <button class="tab-btn" id="tab-colorsorter" onclick="switchTab('colorsorter')">🎨 Colour Sort</button>
   <button class="tab-btn" id="tab-shapesorter" onclick="switchTab('shapesorter')">🔷 Shape Sort</button>
   <button class="tab-btn" id="tab-adventure" onclick="switchTab('adventure')">🐄 Adventure</button>
@@ -720,11 +731,8 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
   <button class="tab-btn" id="tab-chickcheck" onclick="switchTab('chickcheck')">🐣 Chick Check</button>
   <button class="tab-btn" id="tab-sudoku" onclick="switchTab('sudoku')">🔢 Sudoku</button>
   <button class="tab-btn" id="tab-fishing" onclick="switchTab('fishing')">🎣 Fishing</button>
-  <button class="tab-btn" id="tab-nameart" onclick="switchTab('nameart')">🎨 Name Art</button>
   <button class="tab-btn" id="tab-nailart" onclick="switchTab('nailart')">💅 Nail Art</button>
   <button class="tab-btn" id="tab-warliart" onclick="switchTab('warliart')">🖌️ Warli Art</button>
-  <button class="tab-btn" id="tab-snakeladders" onclick="switchTab('snakeladders')">🎲 Snake & Ladders</button>
-  <button class="tab-btn" id="tab-ludo" onclick="switchTab('ludo')">🎯 Ludo</button>
   <button class="tab-btn" id="tab-mandala" onclick="switchTab('mandala')">🌸 Mandala</button>
   <button class="tab-btn" id="tab-chess" onclick="switchTab('chess')">♟️ Chess</button>
   <button class="tab-btn" id="tab-cloudrain" onclick="switchTab('cloudrain')">🌧️ Cloud Rain</button>
@@ -1002,7 +1010,7 @@ header{background:linear-gradient(135deg,#3B82F6,#8B5CF6);padding:16px 20px;disp
 <!-- Footer CTA -->
 <div class="footer-cta">
   <p>© 2026 SchoolTag | 100% Free Professional Learning Tools</p>
-  <a href="index.html" class="cta-btn">🏷️ Get School Labels Free →</a>
+  <a href="index.html" class="cta-btn">🏷️ School Labels with Photo · from ₹69 →</a>
 </div>
 
 <!-- ══ CHICK CHECK SECTION ══ -->
